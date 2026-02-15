@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Embul ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="fireworks"></canvas>
+
+    <div class="circles">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </div>
+
+    <div class="container">
+        <main class="glass-card" id="page1">
+            <div class="photo-frame" id="photo-container">
+                <img src="we.jpeg" alt="Together" id="display-photo">
+            </div>
+
+            <div class="text-content">
+                <h1 id="headline">Once upon a time...</h1>
+
+                <div id="cake-section" class="hidden">
+                    <div class="cake-wrapper" id="cake-wrapper">
+                        <div class="candle" id="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="cake-emoji">🎂</div>
+                    </div>
+                    <p id="instruction">Klik kuenya dulu ya...</p>
+                </div>
+
+                <div class="message-wrapper">
+                    <p id="message-container">
+                        <span id="typed-text">Ada kejutan kecil untukmu di hari ini.</span><span class="cursor">|</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="action-area">
+                <button id="main-button">Buka Kejutan ❤️</button>
+                <button id="next-to-p2" class="hidden">Lihat Pertanyaan ✨</button>
+            </div>
+        </main>
+
+        <main class="glass-card hidden" id="page2">
+            <div class="mini-photo">
+                <img src="embul.jpeg" alt="Embul">
+            </div>
+            <h2>Kamu sayang aku ga? 🥺</h2>
+            <div class="btn-group" id="btn-container">
+                <button id="yesButton">IYA BANGET ❤️</button>
+                <button id="noButton">ENGGAK 😢</button>
+            </div>
+        </main>
+
+        <main class="glass-card hidden" id="page3">
+            <div class="letter-content">
+                <h2 class="letter-title">for embul...</h2>
+                <div class="scroll-box">
+                    <p id="long-message"></p>
+                    <span class="cursor">|</span>
+                </div>
+                <button id="last-btn" class="hidden" onclick="location.reload()">Ulangi Dari Awal ❤️</button>
+            </div>
+        </main>
+    </div>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,298 @@
+:root {
+    --accent: #ff4d6d;
+    --soft-pink: #ffafbd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Mencegah scroll yang tidak sengaja pada mobile */
+    width: 100vw;
+    height: 100vh;
+    height: -webkit-fill-available;
+    /* Fix untuk browser Safari mobile */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+#fireworks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    /* Jarak dari pinggir layar HP */
+    z-index: 100;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 25px;
+    padding: 25px;
+    /* Sedikit diperkecil agar pas di HP */
+    text-align: center;
+    width: 100%;
+    max-width: 350px;
+    /* Ukuran ideal lebar HP */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.photo-frame {
+    width: 120px;
+    /* Ukuran bulat awal */
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    background-color: #f9f9f9;
+    /* Warna dasar jika foto loading */
+}
+
+/* Saat kejutan dibuka, frame melebar */
+.photo-frame.expanded {
+    width: 100%;
+    height: auto;
+    /* Biar tinggi mengikuti proporsi foto asli */
+    min-height: 200px;
+    max-height: 300px;
+    /* Batas biar nggak kepanjangan di HP */
+    border-radius: 15px;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    /* Ganti 'cover' ke 'contain' jika ingin foto terlihat utuh tanpa terpotong */
+    /* Atau tetap 'cover' tapi pastikan container-nya fleksibel */
+    object-fit: cover;
+    display: block;
+}
+
+/* Khusus saat sudah expanded, kita pastikan fotonya proporsional */
+.photo-frame.expanded img {
+    object-fit: contain;
+    /* Foto bakal kelihatan utuh semua tanpa terpotong pinggirnya */
+    background: #fff;
+    /* Tambah background putih/transparan biar rapi */
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    /* Ukuran teks judul yang lebih aman untuk mobile */
+    margin-bottom: 15px;
+    color: #333;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.message-wrapper {
+    font-size: 0.9rem;
+    min-height: 50px;
+    margin-bottom: 10px;
+}
+
+/* Cake Section */
+.cake-emoji {
+    font-size: 55px;
+    /* Diperkecil sedikit */
+}
+
+.candle {
+    top: 2px;
+    width: 5px;
+    height: 18px;
+}
+
+/* Scroll box - Sangat krusial untuk layar HP pendek */
+.scroll-box {
+    max-height: 45vh;
+    /* Menggunakan viewport height agar tidak meluber keluar layar */
+    overflow-y: auto;
+    text-align: left;
+    padding: 10px 10px 10px 0;
+    margin: 15px 0;
+    line-height: 1.6;
+    font-size: 0.85rem;
+    color: #444;
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    /* Tombol susun ke bawah di HP agar tidak sempit */
+    gap: 10px;
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    width: 100%;
+    /* Tombol full width di dalam card */
+}
+
+#noButton {
+    background: #f0f0f0;
+    color: #777;
+}
+
+/* Tetap horizontal jika di layar lebih lebar */
+@media (min-width: 350px) {
+    .btn-group {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    button {
+        width: auto;
+    }
+}
+
+/* Animations & Helpers */
+.hidden {
+    display: none !important;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    background: var(--accent);
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.heart-fall {
+    position: fixed;
+    top: -10%;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Latar belakang gelembung */
+.circles li {
+    position: absolute;
+    list-style: none;
+    background: rgba(255, 255, 255, 0.15);
+    animation: animateCircles 25s linear infinite;
+    bottom: -150px;
+    z-index: 1;
+    border-radius: 50%;
+}
+
+/* Ukuran gelembung yang bervariasi */
+.circles li:nth-child(1) {
+    left: 25%;
+    width: 80px;
+    height: 80px;
+    animation-delay: 0s;
+}
+
+.circles li:nth-child(2) {
+    left: 10%;
+    width: 20px;
+    height: 20px;
+    animation-delay: 2s;
+    animation-duration: 12s;
+}
+
+.circles li:nth-child(3) {
+    left: 70%;
+    width: 20px;
+    height: 20px;
+    animation-delay: 4s;
+}
+
+.circles li:nth-child(4) {
+    left: 40%;
+    width: 60px;
+    height: 60px;
+    animation-delay: 0s;
+    animation-duration: 18s;
+}
+
+.circles li:nth-child(5) {
+    left: 65%;
+    width: 20px;
+    height: 20px;
+    animation-delay: 0s;
+}
+
+@keyframes animateCircles {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-1000px) rotate(720deg);
+        opacity: 0;
+    }
+}
